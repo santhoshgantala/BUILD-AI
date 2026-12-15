@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildAI | Smart Building Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Build<span>AI</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#design">Design</a>
+        <a href="#materials">Materials</a>
+        <a href="#about">About</a>
+    </nav>
+    <a href="#design" class="nav-button">Start Designing</a>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">SMART CONSTRUCTION. SMARTER FUTURE.</p>
+        <h1>Design Your Dream Building With <span>BuildAI</span></h1>
+        <p>
+            Plan your building, explore design concepts,
+            preview your ideas and estimate construction costs
+            in one place.
+        </p>
+        <a href="#design" class="primary-button">Create Your Design</a>
+    </div>
+    <div class="hero-image">
+        <div class="image-card">
+            <div class="building-icon">⌂</div>
+            <h2>Build Your Vision</h2>
+            <p>From concept to construction planning</p>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <h2>Everything You Need</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <span>📐</span>
+            <h3>2D Floor Plans</h3>
+            <p>Explore your building layout concepts.</p>
+        </div>
+        <div class="feature-card">
+            <span>🏢</span>
+            <h3>3D Preview</h3>
+            <p>View a visual concept of your building.</p>
+        </div>
+        <div class="feature-card">
+            <span>🎨</span>
+            <h3>Interior Design</h3>
+            <p>Explore interior and exterior design ideas.</p>
+        </div>
+        <div class="feature-card">
+            <span>💰</span>
+            <h3>Cost Estimation</h3>
+            <p>Get an approximate construction budget.</p>
+        </div>
+    </div>
+</section>
+
+<section class="design-section" id="design">
+    <div class="section-heading">
+        <p class="tagline">YOUR PROJECT STARTS HERE</p>
+        <h2>Building Design Planner</h2>
+        <p>Enter your requirements to create a building concept.</p>
+    </div>
+
+    <div class="planner">
+        <form id="buildingForm">
+            <label for="projectName">Project Name</label>
+            <input type="text" id="projectName"
+                   placeholder="My Dream Home" required>
+
+            <label for="area">Plot Area (square feet)</label>
+            <input type="number" id="area"
+                   placeholder="Example: 1500" min="100" required>
+
+            <label for="floors">Number of Floors</label>
+            <select id="floors">
+                <option value="1">Ground Floor Only</option>
+                <option value="2">Ground + 1 Floor</option>
+                <option value="3">Ground + 2 Floors</option>
+                <option value="4">Ground + 3 Floors</option>
+            </select>
+
+            <label for="bedrooms">Number of Bedrooms</label>
+            <select id="bedrooms">
+                <option value="1">1 Bedroom</option>
+                <option value="2">2 Bedrooms</option>
+                <option value="3" selected>3 Bedrooms</option>
+                <option value="4">4 Bedrooms</option>
+                <option value="5">5 Bedrooms</option>
+            </select>
+
+            <label for="style">Building Style</label>
+            <select id="style">
+                <option>Modern</option>
+                <option>Traditional</option>
+                <option>Luxury</option>
+                <option>Minimalist</option>
+            </select>
+
+            <button type="submit" class="primary-button full-button">
+                Generate Building Concept
+            </button>
+        </form>
+
+        <div class="result-panel" id="result">
+            <div class="result-placeholder">
+                <span>🏠</span>
+                <h3>Your Design Will Appear Here</h3>
+                <p>Enter your building details and click Generate.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="materials-section" id="materials">
+    <div class="section-heading">
+        <p class="tagline">BUILD WITH CONFIDENCE</p>
+        <h2>Construction Materials</h2>
+        <p>Explore common materials used in building projects.</p>
+    </div>
+
+    <div class="material-grid">
+        <div class="material-card">
+            <span>🧱</span>
+            <h3>Bricks</h3>
+            <p>Common masonry material.</p>
+        </div>
+        <div class="material-card">
+            <span>🏗️</span>
+            <h3>Cement</h3>
+            <p>Important construction binder.</p>
+        </div>
+        <div class="material-card">
+            <span>🔩</span>
+            <h3>Steel</h3>
+            <p>Used in reinforced concrete structures.</p>
+        </div>
+        <div class="material-card">
+            <span>🪟</span>
+            <h3>Glass</h3>
+            <p>Used for windows and design features.</p>
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+    <h2>About BuildAI</h2>
+    <p>
+        BuildAI is a smart building design project that brings
+        building planning, design concepts, material information
+        and preliminary cost estimation together in one platform.
+    </p>
+</section>
+
+<footer>
+    <div class="logo">Build<span>AI</span></div>
+    <p>Smart Building Design & Planning Project</p>
+    <p>© 2026 BuildAI. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
