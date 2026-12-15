@@ -169,5 +169,33 @@
 </footer>
 
 <script src="script.js"></script>
+    <!-- BUILD-AI 2D FLOOR PLAN -->
+<section id="floor-plan" class="planner-section">
+  <h2>2D Floor Plan Generator</h2>
+  <p>Enter your plot dimensions to create a sample floor plan.</p>
+
+  <div class="planner-form">
+    <label>Plot Length (feet)</label>
+    <input type="number" id="plotLength" placeholder="Example: 40" min="15">
+
+    <label>Plot Width (feet)</label>
+    <input type="number" id="plotWidth" placeholder="Example: 30" min="15">
+
+    <label>Number of Bedrooms</label>
+    <select id="bedrooms">
+      <option value="1">1 Bedroom</option>
+      <option value="2" selected>2 Bedrooms</option>
+      <option value="3">3 Bedrooms</option>
+    </select>
+
+    <button type="button" onclick="generateFloorPlan()">
+      Generate 2D Floor Plan
+    </button>
+  </div>
+
+  <div id="floorPlanResult">
+    <p>Your floor plan will appear here.</p>
+  </div>
+</section>
 </body>
 </html>
