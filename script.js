@@ -74,19 +74,74 @@ buildingForm.addEventListener("submit", function(event) {
                 structural design.
             </p>
         </div>
-    `;
-});
-
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, function(character) {
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[character];
     });
+    // BUILD-AI 2D FLOOR PLAN GENERATOR
+
+function generateFloorPlan() {
+  const length = Number(document.getElementById("plotLength").value);
+  const width = Number(document.getElementById("plotWidth").value);
+  const bedrooms = Number(document.getElementById("bedrooms").value);
+
+  const result = document.getElementById("floorPlanResult");
+
+  if (length < 15 || width < 15 || !length || !width) {
+    result.innerHTML = "<p>Please enter valid plot length and width (at least 15 feet).</p>";
+    return;
+  }
+
+  const rooms = [
+    "Living Room",
+    "Kitchen",
+    "Bedroom 1",
+    "Bedroom 2"
+  ];
+
+  if (bedrooms === 3) {
+    rooms.push("Bedroom 3");
+  }
+
+  rooms.push("Bathroom", "Dining Area");
+
+  const cols = 2;
+  const rows = Math.ceil(rooms.length / cols);
+  const cellW = 280;
+  const cellH = 150;
+  const svgW = cols * cellW;
+  const svgH = rows * cellH;
+
+  let roomShapes = "";
+
+  rooms.forEach((room, index) => {
+    const x = (index % cols) * cellW;
+    const y = Math.floor(index / cols) * cellH;
+
+    roomShapes += `
+      <rect x="${x}" y="${y}" width="${cellW}"
+        height="${cellH}" fill="#f8fafc"
+        stroke="#172554" stroke-width="4"/>
+      <text x="${x + cellW / 2}"
+        y="${y + cellH / 2}"
+        text-anchor="middle"
+        dominant-baseline="middle"
+        font-size="18" fill="#172554">
+        ${room}
+      </text>
+    `;
+  });
+
+  result.innerHTML = `
+    <h3>Your Sample 2D Floor Plan</h3>
+    <p>Plot: ${length} ft × ${width} ft</p>
+    <div style="overflow-x:auto">
+      <svg viewBox="0 0 ${svgW} ${svgH}"
+        width="100%" style="max-width:600px"
+        xmlns="http://www.w3.org/2000/svg">
+        ${roomShapes}
+      </svg>
+    </div>
+    <p>Bedrooms: ${bedrooms}</p>
+    <small>Concept layout only. Not a construction-ready architectural plan.</small>
+  `;
 }
+}
+
