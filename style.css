@@ -331,4 +331,47 @@ footer p {
     .design-section {
         padding: 50px 6%;
     }
+    /* BUILD-AI 2D FLOOR PLAN DESIGN */
+
+.planner-section {
+  padding: 40px 20px;
+  text-align: center;
+  background: #f4f6fa;
+}
+
+.planner-form {
+  max-width: 450px;
+  margin: 25px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.planner-form input,
+.planner-form select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.planner-form button {
+  padding: 14px;
+  background: #174ea6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+#floorPlanResult {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  overflow-x: auto;
+}
 }
